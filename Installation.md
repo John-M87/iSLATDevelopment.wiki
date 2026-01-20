@@ -1,3 +1,5 @@
+# Requirements 
+
 # Installation and updates
 Download and run the latest version from GitHub:
 Make sure you have [git](https://github.com/git-guides/install-git) and [pip](https://pip.pypa.io/en/stable/installation/) installed, then run these terminal commands sequentially from within the folder where you wish your local copy of iSLAT to be:
