@@ -5,6 +5,9 @@ iSLAT (the interactive Spectral-Line Analysis Tool) is a python package that pro
 
 # Table of Contents
 
+# HITRAN data
+At first launch by the user, iSLAT will download from [HITRAN](https://hitran.org/) the data for a default list of molecules: H2, H2O, CO, CO2, CH4, HCN, NH3, OH, C2H2, C2H4, C2H6, C4H2, HCN, HC3N and some of their isotopologues. These datafiles are stored into the folder "HITRANdata" and are available to load and use in iSLAT (see below). Any additional molecule or isotopologue can be downloaded from HITRAN using the "HITRAN query" function in iSLAT. The current HITRAN data release as of 2024 is described in [Gordon et al. 2022](https://ui.adsabs.harvard.edu/abs/2022JQSRT.27707949G/abstract). As of version 4.05, we have included two line lists provided in [Arabhavi et al. 2024](https://ui.adsabs.harvard.edu/abs/2024Sci...384.1086A/abstract) and the HITEMP line lists for CO and H2O; if you use these, please cite the respective references. A new HITRAN release (2024) is expected in 2025.
+
 # Acknowledgements
 - McCaskill et al., in prep. (version 5)
 - [Jellison et al. 2024](https://ui.adsabs.harvard.edu/abs/2024arXiv240204060J/abstract) (version 4)
