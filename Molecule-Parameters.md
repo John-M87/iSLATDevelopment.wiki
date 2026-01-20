@@ -6,7 +6,7 @@ This page will list all of the parameters that can be edited for each molecule.
 |---|---|---|---|
 | Temperature | Float | Kelvin | |
 | Radius | Float | Astronomical Units | |
-| Column Density | Exponential | $cm^-2$ | |
+| Column Density | Exponential | $cm^(-2)$ | |
 | Full Width Half Maximum | Float | km/s | |
 | Broadening | Float | km/s | |
 | Rv Shift | Float | km/s | |
