@@ -1,41 +1,87 @@
 # Table of Contents
 
+- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [General Functions](#general-functions-top-of-the-gui)
+  - [Manage Molecules Menu](#manage-molecules-menu)
+  - [Spectrum Parameters Menu](#spectrum-parameters-menu)
+  - [Spectral Functions Menu](#spectral-functions-menu)
+  - [Toggle Buttons](#toggle-buttons)
+- [Spectral Analysis Functions](#spectral-analysis-functions)
 
+---
 
 # Quick reference for main functions
 (Definitions and instructions are also available by hovering over GUI elements.)
 
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Function |
+|----------|----------|
+| `Ctrl+S` (or `Cmd+S` on Mac) | Save spectrum parameters |
+| `Ctrl+L` (or `Cmd+L` on Mac) | Load spectrum parameters |
+| `F` | Toggle full spectrum view on/off |
+| `Ctrl+F` (or `Cmd+F` on Mac) | Open full spectrum in a new window |
+| `Ctrl+Shift+F` (or `Cmd+Shift+F` on Mac) | Output full spectrum to PDF |
+| `L` | Toggle legend on/off |
+| `↑` (Up Arrow) | Select previous molecule in the list |
+| `↓` (Down Arrow) | Select next molecule in the list |
+
+---
+
 ## General functions (top of the GUI)
-* HITRAN query: opens up a window where you can select and dowload any molecules or isotopologues available in HITRAN; you need to run this first if you wish to use any molecule that is not part of the default list above.
 
-* Default molecules: load the default list of molecules for the GUI; this list includes: H2O, OH, HCN, CO2, C2H2, CO.
+### Manage Molecules Menu
 
-* Add molecule: loads a molecule into the list of available molecules at the top left of the GUI; the new molecule must already be downloaded from HITRAN and stored in a .par file in the folder "HITRANdata"; the user can also load multiple times the same molecule, as long as different labels are assigned (for instance to simultaneously plot different temperature components of a same molecule).
+* **HITRAN Query**: Opens a window where you can select and download any molecules or isotopologues available in HITRAN; you need to run this first if you wish to use any molecule that is not part of the default list.
 
-* Save parameters: save in an output file the current model parameters (T, R, N) for each molecule, plus the distance, RV, FWHM, and broadening values set by users for any input spectrum; the output file will have the same name as the input observed spectrum plus "-molsave.csv" and will be stored in the folder iSLAT/SAVES.
+* **Default Molecules**: Load the default list of molecules for the GUI; this list includes: H2O, OH, HCN, CO2, C2H2, CO.
 
-* Load parameters: loads previously saved model parameters from output file created with "Save Parameters" from the folder iSLAT/SAVES; it will use the input spectrum file name to identify the correct save file, so if you change the input spectrum name make sure you update the save filename too.
+* **Add Molecule**: Loads a molecule into the list of available molecules at the top left of the GUI; the new molecule must already be downloaded from HITRAN and stored in a .par file in the folder "HITRANdata"; the user can also load multiple times the same molecule, as long as different labels are assigned (for instance to simultaneously plot different temperature components of a same molecule).
 
-* Export models: export specific or all model spectra in an output csv file in the folder iSLAT/MODELS.
+* **Export Models**: Export specific or all model spectra in an output csv file in the folder iSLAT/MODELS. Allows selection of individual molecules, SUM of all models, or ALL molecules.
+
+### Spectrum Parameters Menu
+
+* **Save Parameters** (`Ctrl+S`): Save in an output file the current model parameters (T, R, N) for each molecule, plus the distance, RV, FWHM, and broadening values set by users for any input spectrum; the output file will have the same name as the input observed spectrum plus "-molsave.csv" and will be stored in the folder iSLAT/SAVES.
+
+* **Load Parameters** (`Ctrl+L`): Loads previously saved model parameters from output file created with "Save Parameters" from the folder iSLAT/SAVES; it will use the input spectrum file name to identify the correct save file, so if you change the input spectrum name make sure you update the save filename too.
+
+* **Output Full Spectrum** (`Ctrl+Shift+F`): Saves the full spectral range as a single-page PDF file that can be directly included in a paper. This is optimized for JWST MIRI spectra.
+
+* **Display Full Spectrum** (`Ctrl+F`): Opens a new interactive window to view the full spectrum at the same time as the set of plots in the GUI. Useful for displaying on a second large screen.
+
+### Spectral Functions Menu
+
+* **Save Line**: Save the currently selected line into an output csv file that will include all its line parameters; this function needs the definition of an output file in the box "Output Line Measurements" that will be saved in the LINESAVES folder.
+
+* **Fit Line**: Fit selected line with a Gaussian function using [LMFIT](https://lmfit.github.io/lmfit-py/index.html); full fit results are reported on terminal, and a selection in the GUI text box.
+
+* **Fit Saved Lines**: This is the same as "Fit Line" but it fits in one shot all lines defined in the "Input Line List" and will save their measurements in the LINESAVES folder in the file defined in the "Output Line Measurements" box. The output will also include rotation diagram values for each line, which you can use to make a rotation diagram like the one in the GUI, but with measured lines instead of a model.
+
+* **Fit Saved Lines To Sample**: Batch-fit saved lines across multiple spectrum files. This function uses multi-processing for improved performance. When no input line list is specified, a selection dialog opens automatically.
+
+* **Single Slab Fit**: Fit single slab model for molecule selected in the control panel menu; it needs a line flux measurement file as "Input Line List", which can be made by running the "Fit Saved Lines" function (see above).
+
+* **Line De-Blender**: Extract individual transitions from blended feature selected in the Line Inspection Plot; it uses LMFIT and Gaussian functions, where centroid and FWHM can be given a tolerance range in the GUI (the fit assumes line centroids from HITRAN for the selected molecule, and FWHM as fixed by the user in the FWHM box). The results are saved into /LINESAVES.
+
+### Toggle Buttons
+
+* **Toggle Saved Lines**: Marks in the plot all lines saved into the file selected in "Input Line List" (this list can be one of those provided with iSLAT, or one you make using the "Save Line" function). Works correctly in both regular and full spectrum view modes.
+
+* **Toggle Atomic Lines**: Marks and labels atomic lines from the list provided in the folder LINELISTS. Works correctly in both regular and full spectrum view modes.
+
+* **Toggle Full Spectrum** (`F`): Toggle the interactive full spectrum view on/off. When enabled, the main window displays an interactive view of the full spectrum, replacing the default zoomed-in plots. You can span-select on the full spectrum plot to switch back to the 3-plot grid focused on that region.
+
+* **Toggle Legend** (`L`): Turn the legend on/off in the main plot.
+
+---
 
 ## Spectral analysis functions
 
-* Selecting a line: by dragging a region in the top spectrum plot, the spectral region gets visualized in the bottom left plot with the addition of the individual transitions that dominate the emission; the strongest of these transitions is highlighted in orange and its properties are reported in the text box at the bottom left of the GUI. Starting with version 4.04, other lines can be selected interactively in this plot and the population diagram by clicking on them; this new feature allows users to explore and save different lines within the same selected range.
+* **Selecting a line**: By dragging a region in the top spectrum plot, the spectral region gets visualized in the bottom left plot with the addition of the individual transitions that dominate the emission; the strongest of these transitions is highlighted in orange and its properties are reported in the text box at the bottom left of the GUI. Other lines can be selected interactively in this plot and the population diagram by clicking on them; this feature allows users to explore and save different lines within the same selected range.
 
-* Save line: save the currently selected line into an output csv file that will include all its line parameters; this function needs the definition of an output file in the box "Output Line Measurements" that will be saved in the LINESAVES folder.
+* **Molecule Control Panel menu**: Select which molecule is considered for the zoomed-in plot, the rotation diagram, the "Find Single Lines" function, and the "Save Line" function. You can also use the **Up/Down arrow keys** to cycle through molecules.
 
-* Fit line: fit selected line with a Gaussian function using [LMFIT](https://lmfit.github.io/lmfit-py/index.html); full fit results are reported on terminal, and a selection in the GUI text box.
-
-* Show saved lines: marks in the plot all lines saved into the file selected in "Input Line List" (this list can be one of those provided with iSLAT, or one you make using the "Save Line" function).
-
-* Fit saved lines: this is the same as "Fit line" but it fits in one shot all lines defined in the "Input Line List" and will save their measurements in the LINESAVES folder in the file defined in the "Output Line Measurements" box. The output will also include rotation diagram values for each line, which you can use to make a rotation diagram like the one in the GUI, but with measured lines instead of a model.
-
-* Show atomic lines: marks and labels atomic lines from the list provided in the folder LINELISTS
-
-* Find single lines: identifies and marks isolated lines using the value in "Line separ." as their spectral separation.
-
-* Molecule drop-down menu: select which molecule is considered for the zoomed-in plot, the rotation diagram, the "Find single lines" function, and the "Save line" function.
-
-* Single slab fit: fit single slab model for molecule selected in the drop-down menu; it needs a line flux measurement file as "Input line list", which can be made by running the "Fit saved lines" function (see above).
-
-* Line De-blender: extract individual transitions from blended feature selected in the Line Inspection Plot; it uses LMFIT and gaussian functions, where centroid and FWHM can be given a tolerance range in the GUI (the fit assumes line centroids from HITRAN for the selected molecule, and FWHM as fixed by the user in the FWHM box). The results are saved into /LINESAVES.
+* **Thermal broadening display**: The thermal broadening is calculated and displayed for reference for each molecule at the temperature set by the user.
