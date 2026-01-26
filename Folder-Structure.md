@@ -1,1 +1,0 @@
-This page will display the structure of the folders used in iSLAT.
