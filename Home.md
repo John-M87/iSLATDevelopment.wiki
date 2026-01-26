@@ -6,7 +6,7 @@ iSLAT (the interactive Spectral-Line Analysis Tool) is a python package that pro
 # Table of Contents
 
 - [Introduction](#Introduction)
-- [HITRAN data(#HITRAN-data)
+- [HITRAN data](#HITRAN-data)
 - [Acknowledgements](#Acknowledgements)
 
 # HITRAN data
