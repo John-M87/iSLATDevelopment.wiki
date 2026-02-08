@@ -13,15 +13,15 @@ The original spectra (not continuum-subtracted) are or will be available on [spe
 This repository features a collection of example notebooks demonstrating some ways to use the iSLAT API without using the GUI directly. The example notebooks are:
 
 - # DataTypes
--- DataTypes_Overview
-- - Molecule_Examples
-- - MoleculeDict_Examples
-- - MoleculeLineList_Examples
+- DataTypes_Overview
+- Molecule_Examples
+- MoleculeDict_Examples
+- MoleculeLineList_Examples
 - # Interactive Widgets
-- - Bulk_Parameter_Explorer
-- - Intensity_Parameter_Explorer
-- - Interactive_FullSpectrumPlot
-- - Interactive_Line_Inspection
+- Bulk_Parameter_Explorer
+- Intensity_Parameter_Explorer
+- Interactive_FullSpectrumPlot
+- Interactive_Line_Inspection
 - - Interactive_Molecule_Parameters
 - - Low_Level_Spectrum_Viewer
 - - Molecule_Selector_Dropdown
