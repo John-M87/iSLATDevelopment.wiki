@@ -22,12 +22,12 @@ This repository features a collection of example notebooks demonstrating some wa
 - Intensity_Parameter_Explorer
 - Interactive_FullSpectrumPlot
 - Interactive_Line_Inspection
-- - Interactive_Molecule_Parameters
-- - Low_Level_Spectrum_Viewer
-- - Molecule_Selector_Dropdown
-- - Side_by_Side_Comparison
-- - Spectrum_Builder_Interactive
-- - Visibility_Toggles
+- Interactive_Molecule_Parameters
+- Low_Level_Spectrum_Viewer
+- Molecule_Selector_Dropdown
+- Side_by_Side_Comparison
+- Spectrum_Builder_Interactive
+- Visibility_Toggles
 - ## Plotting
-- - Animated_Parameter_Evolution
-- - Plotting_Examples
+- Animated_Parameter_Evolution
+- Plotting_Examples
