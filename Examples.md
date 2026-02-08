@@ -11,8 +11,8 @@ The original spectra (not continuum-subtracted) are or will be available on [spe
 
 # Code Usage Example
 This repository features a collection of example notebooks demonstrating some ways to use the iSLAT API without using the GUI directly. The example notebooks are:
-- #DataTyoes
-- - DataTypes_Overview
+#DataTyoes
+-- DataTypes_Overview
 - - Molecule_Examples
 - - MoleculeDict_Examples
 - - MoleculeLineList_Examples
